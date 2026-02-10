@@ -1,0 +1,93 @@
+<!-- ECI AW,DRC,fb pixel DataLayer Code START-->
+<script>
+    var productIds = [];
+    var eci_page  = '';
+    var eci_fb_data  = '';
+    window.dataLayer = window.dataLayer || [];
+    {% if template contains 'cart' %}
+      {% for lineItem in cart.items %}
+          {% if lineItem.product.selected_or_first_available_variant.sku == blank %}
+            var eci_id={{ lineItem.product.selected_or_first_available_variant.id}};
+            {% else %}
+            var eci_id="{{ lineItem.product.selected_or_first_available_variant.sku |downcase }}";
+          {% endif %}
+          productIds.push(eci_id);
+      {% endfor %}   
+        dataLayer.push({
+            'ecomm_prodid':productIds,
+            'ecomm_pagetype' : "cart",
+            'ecomm_totalvalue': {{ cart.total_price | money_without_currency | remove:','}}
+        });
+        eci_page = 'cart';
+        eci_fb_data = {
+            content_type: 'product',
+            content_ids: productIds,
+            value: '{{ cart.total_price | money_without_currency }}',
+            currency: 'USD',
+        };
+
+  window.onload = function(){ 
+      document.querySelector(".cart-recap__checkout").onclick = function() {  
+          console.log('eci checkout button clicked');
+          eci_page = 'checkout'; 
+          dataLayer.push({
+            'eci_fb_page': eci_page,
+            'eci_fb_data': eci_fb_data,
+            'event': 'eci_fb_pixel'
+        });
+        }; 
+    }; 
+  
+    {% elsif template contains 'collection' %}
+        dataLayer.push({
+        'ecomm_pagetype' : 'category'
+        });
+
+    {% elsif template contains 'index' %}
+        dataLayer.push({
+            'ecomm_pagetype' : "home"
+        });
+
+    {% elsif template == 'product' %}
+        dataLayer.push({
+            'ecomm_prodid': {% if product.selected_or_first_available_variant.sku == blank %}{{ product.selected_or_first_available_variant.id}}{% else %}"{{ product.selected_or_first_available_variant.sku |downcase }}"{% endif %},
+            'ecomm_pagetype' : 'product',
+            'ecomm_totalvalue': {{ product.price | money_without_currency }}
+        });
+
+        eci_page = 'product';
+        eci_fb_data = {
+            content_type: 'product',
+            content_ids: {% if product.selected_or_first_available_variant.sku == blank %}{{ product.selected_or_first_available_variant.id}}{% else %}"{{ product.selected_or_first_available_variant.sku |downcase }}"{% endif %},
+            content_name: '{{ product.title }}',
+            value: '{{ product.price | money_without_currency }}',
+            currency: 'USD'
+        };
+
+    {% elsif template contains 'search' %}
+        dataLayer.push({
+            'ecomm_pagetype' : 'searchresults'
+        });
+
+    {% else %}
+        dataLayer.push({
+            'ecomm_pagetype' : "other"
+        });
+    {% endif %}
+    dataLayer.push({
+        'eci_fb_page': eci_page,
+        'eci_fb_data': eci_fb_data,
+        'event': 'eci_fb_pixel'
+    });
+</script>
+<!-- ECI AW,DRC, fb pixel DataLayer Code END --> 
+      
+<!-- ECI: Start GTM installation -->    
+<!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MDTDF58');</script>
+<!-- End Google Tag Manager -->
+<!-- ECI: End GTM installation -->  
