@@ -40,7 +40,7 @@
 }
 {%- endcapture -%}
 
-<section data-section-id="{{ section.id }}" data-section-type="collection" data-section-settings="{{ section_settings | escape_once }}">
+<section data-section-id="{{ section.id }}" data-section-type="collection" data-section-settings='{{ section_settings }}'>
   <div class="container container--flush">
     <div class="page__sub-header">
       <nav aria-label="{{ 'general.breadcrumb.title' | t }}" class="breadcrumb">
@@ -199,43 +199,7 @@
                         <div id="{{ filter.param_name | handle | escape }}" class="collection__filter-collapsible" {% if is_filter_expanded %}aria-hidden="false" style="height: auto; overflow: visible"{% else %}aria-hidden="true"{% endif %}>
                           {%- case filter.type -%}
                             {%- when 'list' -%}
-                              {%- if filter.presentation == 'image' -%}
-                                <div class="collection__filter-visual-filter-list">
-                                  <div class="visual-filter-list">
-                                    {%- for filter_value in filter.values -%}
-                                      {%- assign downcased_label = filter_value.label | downcase -%}
-
-                                      <div class="visual-filter">
-                                        <input class="visual-filter__radio" type="checkbox" name="{{ filter_value.param_name }}" id="{{ filter_value.param_name }}-{{ filter_value.value }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %}>
-
-                                        <label for="{{ filter_value.param_name }}-{{ filter_value.value }}" class="visual-filter__item {% if filter_value.active %}is-selected{% endif %}">
-                                          {%- if filter_value.image != blank -%}
-                                            {{- filter_value.image | image_url: width: filter_value.image.width | image_tag: loading: 'lazy', widths: '32,64,96' -}}
-                                          {%- endif -%}
-
-                                          <span>{{- filter_value.label -}}</span>
-                                        </label>
-                                      </div>
-                                    {%- endfor -%}
-                                  </div>
-                                </div>
-                              {%- elsif filter.presentation == 'swatch' -%}
-                                <div class="collection__filter-color-list">
-                                  <div class="color-swatch-list color-swatch-list--large">
-                                    {%- for filter_value in filter.values -%}
-                                      {%- assign downcased_label = filter_value.label | downcase -%}
-
-                                      <div class="color-swatch {% if downcased_label == 'white' or downcased_label == 'blanc' %}color-swatch--white{% endif %}" data-tooltip="{{ filter_value.label | escape }}">
-                                        <input class="color-swatch__radio" type="checkbox" name="{{ filter_value.param_name }}" id="{{ filter_value.param_name }}-{{ filter_value.value }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %}>
-
-                                        <label for="{{ filter_value.param_name }}-{{ filter_value.value }}" class="color-swatch__item {% if filter_value.active %}is-selected{% endif %}" aria-label="{{ filter_value.label | escape }}">
-                                          <span class="color-swatch__item" style="{% render 'color-swatch-style', swatch: filter_value.swatch %}"></span>
-                                        </label>
-                                      </div>
-                                    {%- endfor -%}
-                                  </div>
-                                </div>
-                              {%- elsif show_color_swatch -%}
+                              {%- if show_color_swatch -%}
                                 <div class="collection__filter-color-list">
                                   <div class="color-swatch-list color-swatch-list--large">
                                     {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
@@ -320,12 +284,17 @@
             {%- unless collection.template_suffix == 'brand' -%}
               {%- if section.settings.show_collection_image and collection.image and collection.all_products_count > 0 -%}
                 {%- if section.settings.collection_image_size == 'preserve_ratio' -%}
+                  {%- capture supported_sizes -%}{%- render 'image-size', sizes: '400,500,600,700,800,900,1000, 1200, 1400, 1600', image: collection.image -%}{%- endcapture -%}
+                  {%- assign image_url = collection.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+
                   <div class="collection__image-wrapper collection__image-wrapper--preserve-ratio">
-                    {{- collection.image | image_url: width: collection.image.width | image_tag: loading: 'lazy', sizes: 'min(100vw, 1000px)', widths: '200,300,400,500,600,800,1000,1200,1400,1600' -}}
+                    <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: collection.image.aspect_ratio }}%">
+                      <img class="lazyload image--fade-in" data-src="{{ image_url }}" data-sizes="auto" data-widths="[{{ supported_sizes }}]" alt="{{ collection.image.alt | escape }}">
+                    </div>
                   </div>
                 {%- else -%}
-                  <div class="collection__image-wrapper collection__image-wrapper--{{ section.settings.collection_image_size }}">
-                    {{- collection.image | image_url: width: collection.image.width | image_tag: loading: 'lazy', sizes: 'min(100vw, 1000px)', widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: 'image-background' -}}
+                  <div class="collection__image-wrapper collection__image-wrapper--{{ section.settings.collection_image_size }}" style="background-image: url({{ collection.image | img_url: '1x1' }})">
+                    <div class="collection__image lazyload image--fade-in" data-bgset="{{ collection.image | img_url: '600x' }} 600w, {{ collection.image | img_url: '800x' }} 800w, {{ collection.image | img_url: '1000x' }} 1000w, {{ collection.image | img_url: '1200x' }} 1200w, {{ collection.image | img_url: '1500x' }} 1500w"></div>
                   </div>
                 {%- endif -%}
               {%- endif -%}
@@ -357,9 +326,7 @@
                   <div class="collection__header {% if collection.template_suffix == 'brand' %}collection__header--brand{% endif %}">
                     {%- if section.settings.show_collection_image and collection.image and collection.all_products_count > 0 and collection.template_suffix == 'brand' -%}
                       <div class="collection__brand-logo-wrapper hidden-pocket">
-                        <div class="collection__brand-logo-image">
-                          {{- collection.image | image_url: width: collection.image.width | image_tag: loading: 'lazy', sizes: '250px', widths: '250,500' -}}
-                        </div>
+                        <div class="collection__brand-logo-image lazyload image--fade-in" data-bg="{{ collection.image | img_url: '250x' }}"></div>
                       </div>
                     {%- endif -%}
 
@@ -367,9 +334,7 @@
                       <div class="collection__meta">
                         {%- if section.settings.show_collection_image and collection.image and collection.all_products_count > 0 and collection.template_suffix == 'brand' -%}
                           <div class="collection__brand-logo-wrapper hidden-lap-and-up">
-                            <div class="collection__brand-logo-image">
-                              {{- collection.image | image_url: width: collection.image.width | image_tag: loading: 'lazy', sizes: '250px', widths: '250,500' -}}
-                            </div>
+                            <div class="collection__brand-logo-image lazyload image--fade-in" data-bg="{{ collection.image | img_url: '250x' }}"></div>
                           </div>
                         {%- endif -%}
 
@@ -708,48 +673,13 @@
                   <div id="mobile-{{ filter.param_name | handle | escape }}" class="collection__filter-collapsible" aria-hidden="true">
                     {%- case filter.type -%}
                       {%- when 'list' -%}
-                        {%- if filter.presentation == 'image' -%}
-                          <div class="collection__filter-visual-filter-list">
-                            <div class="visual-filter-list">
-                              {%- for filter_value in filter.values -%}
-                                {%- assign downcased_label = filter_value.label | downcase -%}
-
-                                <div class="visual-filter">
-                                  <input class="visual-filter__radio" type="checkbox" name="{{ filter_value.param_name }}" id="mobile-{{ filter_value.param_name }}-{{ filter_value.value }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %}>
-
-                                  <label for="mobile-{{ filter_value.param_name }}-{{ filter_value.value }}" class="visual-filter__item {% if filter_value.active %}is-selected{% endif %}">
-                                    {%- if filter_value.image != blank -%}
-                                      {{- filter_value.image | image_url: width: filter_value.image.width | image_tag: loading: 'lazy', widths: '32,64,96' -}}
-                                    {%- endif -%}
-
-                                    <span>{{- filter_value.label -}}</span>
-                                  </label>
-                                </div>
-                              {%- endfor -%}
-                            </div>
-                          </div>
-                        {%- elsif filter.presentation == 'swatch' -%}
-                          <div class="collection__filter-color-list">
-                            <div class="color-swatch-list color-swatch-list--large">
-                              {%- for filter_value in filter.values -%}
-                                {%- assign downcased_label = filter_value.label | downcase -%}
-
-                                <div class="color-swatch {% if downcased_label == 'white' or downcased_label == 'blanc' %}color-swatch--white{% endif %}" data-tooltip="{{ filter_value.label | escape }}">
-                                  <input class="color-swatch__radio" type="checkbox" name="{{ filter_value.param_name }}" id="mobile-{{ filter_value.param_name }}-{{ filter_value.value }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %}>
-
-                                  <label for="mobile-{{ filter_value.param_name }}-{{ filter_value.value }}" class="color-swatch__item {% if filter_value.active %}is-selected{% endif %}" aria-label="{{ filter_value.label | escape }}">
-                                    <span class="color-swatch__item" style="{% render 'color-swatch-style', swatch: filter_value.swatch %}"></span>
-                                  </label>
-                                </div>
-                              {%- endfor -%}
-                            </div>
-                          </div>
-                        {%- elsif show_color_swatch -%}
+                        {%- if show_color_swatch -%}
                           <div class="collection__filter-color-list">
                             <div class="color-swatch-list color-swatch-list--stack">
                               {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
 
                               {%- for filter_value in filter.values -%}
+                                {%- capture color_id -%}filter-color-{% increment color_index %}{%- endcapture -%}
                                 {%- assign downcased_value = filter_value.label | downcase -%}
 
                                 <div class="color-swatch {% if downcased_value == 'white' or downcased_value == 'blanc' %}color-swatch--white{% endif %}">
@@ -853,6 +783,12 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "collapse_collection_description",
+      "label": "Collapse long description",
+      "default": false
+    },
+    {
       "type": "select",
       "id": "collection_image_size",
       "label": "Collection image size",
@@ -874,14 +810,7 @@
           "label": "Large"
         }
       ],
-      "default": "small",
-      "visible_if": "{{ section.settings.show_collection_image }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "collapse_collection_description",
-      "label": "Collapse long description",
-      "default": false
+      "default": "small"
     },
     {
       "type": "select",
@@ -987,8 +916,7 @@
       "id": "show_filter_color_swatch",
       "label": "Show filter color swatch",
       "info": "Requires a filter named \"Color\".",
-      "default": true,
-      "visible_if": "{{ section.settings.show_filters }}"
+      "default": true
     },
     {
       "type": "select",
@@ -1008,8 +936,7 @@
           "label": "First open"
         }
       ],
-      "default": "all_closed",
-      "visible_if": "{{ section.settings.show_filters }}"
+      "default": "all_closed"
     }
   ]
 }

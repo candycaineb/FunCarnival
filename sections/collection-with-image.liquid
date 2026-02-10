@@ -5,12 +5,12 @@
 }
 {%- endcapture -%}
 
-<section class="section" data-section-id="{{ section.id }}" data-section-type="featured-collection" data-section-settings="{{ section_settings | escape_once }}">
+<section class="section" data-section-id="{{ section.id }}" data-section-type="featured-collection" data-section-settings='{{ section_settings }}'>
   <div class="container container--flush">
     {%- assign collection = section.settings.collection -%}
 
-    <div class="featured-collection" {% if section.settings.image %}style="background-image: url({{ section.settings.image | image_url: width: 1000 }})"{% endif %}>
-      <header class="featured-collection__header" {% if section.settings.image %}style="background-image: url({{ section.settings.image | image_url: width: 1000 }})"{% endif %}>
+    <div class="featured-collection lazyload" {% if section.settings.image %}data-bgset="{{ section.settings.image | img_url: '1000x' }} [--lap]"{% endif %}>
+      <header class="featured-collection__header lazyload" {% if section.settings.image %}data-bgset="{{ section.settings.image | img_url: '1000x' }} [--tablet]"{% endif %}>
         {%- if section.settings.title != blank -%}
           <h2 class="featured-collection__title heading h2">{{ section.settings.title | escape }}</h2>
         {%- endif -%}
@@ -147,7 +147,7 @@
   ],
   "presets": [
     {
-      "category": "Collections",
+      "category": "Collection",
       "name": "Collection with image",
       "settings": {}
     }

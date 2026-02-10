@@ -40,10 +40,6 @@
       "account": "マイアカウント"
     },
 
-    "form": {
-      "max_characters": "最大{{ max_chars }}文字"
-    },
-
     "social": {
       "follow_label": "{{social_media}}でフォロー",
       "facebook_share": "Facebookで共有",
@@ -90,9 +86,7 @@
       "products": "製品",
       "blog_posts": "ブログ投稿",
       "pages": "ページ",
-      "blog_posts_and_pages": "ページとブログの投稿",
-      "suggestions": "候補",
-      "collections": "コレクション"
+      "blog_posts_and_pages": "ページとブログの投稿"
     }
   },
 
@@ -439,12 +433,6 @@
       }
     },
 
-    "volume_pricing": {
-      "title": "量による価格",
-      "minimum": "{{ quantity }}個以上",
-      "price_at_each": "{{ price }}/ユニットで"
-    },
-
     "labels": {
       "sold_out": "完売"
     },
@@ -472,12 +460,6 @@
       "contact_us": "お問い合わせ",
       "added": "カートに追加されました",
       "added_short": "追加されました"
-    },
-
-    "quantity": {
-      "minimum_of": "{{ min }}の最小",
-      "maximum_of": "{{ max }}の最大",
-      "increment_of": "{{ step }}の増分"
     }
   },
 
@@ -503,14 +485,6 @@
       "shop_link": "ショッピングを開始",
       "print": "印刷する",
       "add_to_apple_wallet": "Apple Walletに追加"
-    },
-
-    "recipient": {
-      "checkbox": "ギフトとしてこれを送る",
-      "email_label": "受信者のメール",
-      "name_label": "受信者の名前 (任意）",
-      "send_on_label": "送信日 (任意)",
-      "message_label": "メッセージ (任意)"
     }
   },
 

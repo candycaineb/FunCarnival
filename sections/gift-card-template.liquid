@@ -15,7 +15,6 @@
               <img class="header__logo-image"
                    width="{{ section.settings.logo.width }}"
                    height="{{ section.settings.logo.height }}"
-                   loading="lazy"
                    src="{{ section.settings.logo | img_url: image_size }}"
                    srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
                    alt="{{ section.settings.logo.alt | default: shop.name | escape }}">
@@ -36,9 +35,9 @@
             <div class="gift-card__image">
               <div class="aspect-ratio" style="padding-bottom: 100%">
                 {%- if section.settings.gift_card_image -%}
-                  <img loading="lazy" src="{{ section.settings.gift_card_image | img_url: '500x500', crop: 'center' }}" alt="{{ section.settings.gift_card_image.alt | escape }}">
+                  <img src="{{ section.settings.gift_card_image | img_url: '500x500', crop: 'center' }}" alt="{{ section.settings.gift_card_image.alt | escape }}">
                 {%- else -%}
-                  <img loading="lazy" src="{{ 'gift-card.jpg' | asset_img_url: '500x500', crop: 'center' }}">
+                  <img src="{{ 'gift-card.jpg' | asset_img_url: '500x500', crop: 'center' }}">
                 {%- endif -%}
               </div>
             </div>
@@ -126,8 +125,7 @@
       "step": 5,
       "unit": "px",
       "label": "Logo image width",
-      "default": 140,
-      "visible_if": "{{ section.settings.logo != blank }}"
+      "default": 140
     },
     {
       "type": "range",
@@ -137,8 +135,7 @@
       "step": 5,
       "unit": "px",
       "label": "Mobile logo image width",
-      "default": 100,
-      "visible_if": "{{ section.settings.logo != blank }}"
+      "default": 100
     },
     {
       "type": "image_picker",

@@ -4,15 +4,17 @@
       {%- capture block_capture -%}
         <div class="mosaic__item">
           <a {% if block.settings.link %}href="{{ block.settings.link }}"{% endif %} id="block-{{ block.id }}" class="promo-block promo-block--{{ block.settings.content_position | replace: '_', '-' }} {% if block.settings.show_overlay %}promo-block--overlay{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.image -%}
+              {%- capture bgset -%}{{ block.settings.image | img_url: '400x' }} 400w, {{ block.settings.image | img_url: '600x' }} 600w, {{ block.settings.image | img_url: '800x' }} 800w, {{ block.settings.image | img_url: '1000x' }} 1000w, {{ block.settings.image | img_url: '1200x' }} 1200w{%- endcapture -%}
+            {%- endif -%}
+
             <div class="promo-block__image-clip">
-              <div class="promo-block__image-wrapper promo-block__image-wrapper--cover">
-                {%- if block.settings.image -%}
-                  {{ block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: 'min(100vw, 560px)', widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: 'image-background' }}
-                {%- else -%}
+              <div class="promo-block__image-wrapper promo-block__image-wrapper--cover lazyload image--fade-in" {% if block.settings.image %}data-bgset="{{ bgset }}" data-sizes="auto"{% endif %}>
+                {%- unless block.settings.image -%}
                   <div class="placeholder-background">
                     {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
                   </div>
-                {%- endif -%}
+                {%- endunless -%}
               </div>
             </div>
 
@@ -191,8 +193,7 @@
           "max": 100,
           "step": 1,
           "unit": "%",
-          "default": 50,
-          "visible_if": "{{ block.settings.show_overlay }}"
+          "default": 50
         },
         {
           "type": "color",
@@ -260,8 +261,7 @@
               "label": "Bottom right"
             }
           ],
-          "default": "top_left",
-          "visible_if": "{{ block.settings.title != blank or block.settings.content != blank }}"
+          "default": "top_left"
         },
         {
           "type": "header",
@@ -295,7 +295,7 @@
   ],
   "presets": [
     {
-      "category": "Media",
+      "category": "Image",
       "name": "Mosaic",
       "blocks": [
         {

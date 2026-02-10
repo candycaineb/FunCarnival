@@ -48,10 +48,6 @@
       "email_share": "Partager par email"
     },
 
-    "form": {
-      "max_characters": "{{ max_chars }} caractères au maximum"
-    },
-
     "popup": {
       "success": "Vous avez été enregistré à notre newsletter !",
       "email_placeholder": "Votre email",
@@ -90,9 +86,7 @@
       "products": "Produits",
       "blog_posts": "Articles",
       "pages": "Pages",
-      "blog_posts_and_pages": "Pages & articles",
-      "suggestions": "Suggestions",
-      "collections": "Collections"
+      "blog_posts_and_pages": "Pages & articles"
     }
   },
 
@@ -233,6 +227,7 @@
       "sold_out": "Rupture",
       "in_stock": "En stock",
       "oversell_stock": "En ré-approvisionnement",
+      "incoming_stock": "Re-stockage le {{ next_incoming_date }}",
       "discount_html": "Economisez {{savings}}",
       "low_stock_with_quantity_count": {
         "one": "Plus que {{count}} en stock",
@@ -378,6 +373,7 @@
       "free_shipping_remaining_html": "Encore {{remaining_amount}} pour bénéficier des frais de port gratuits !",
       "amount_saved_html": "{{amount_saved}} d'économisés !",
       "free": "Gratuit !",
+      "shipping_and_taxes_notice": "Livraison et taxes calculées à la caisse",
       "taxes_and_shipping_at_checkout": "Taxes et livraison calculées au moment de payer",
       "taxes_and_shipping_policy_at_checkout_html": "Taxes et <a href=\"{{ link }}\">livraison<\/a> calculées au moment de payer",
       "taxes_included_but_shipping_at_checkout": "Taxes incluses. Livraison calculée au moment de payer",
@@ -439,12 +435,6 @@
       }
     },
 
-    "volume_pricing": {
-      "title": "Tarification basée sur le volume",
-      "minimum": "{{ quantity }} ou plus",
-      "price_at_each": "à {{ price }}/pièce"
-    },
-
     "labels": {
       "sold_out": "Rupture"
     },
@@ -456,7 +446,6 @@
       "quantity": "Quantité",
       "in_stock": "En stock",
       "oversell_stock": "En ré-approvisionnement",
-      "incoming_stock": "Re-stockage le {{ next_incoming_date }}",
       "low_stock_with_quantity_count": {
         "one": "Plus que {{count}} en stock",
         "other": "Plus que {{count}} en stock"
@@ -472,12 +461,6 @@
       "contact_us": "Nous contacter",
       "added": "Le produit a été ajouté au panier",
       "added_short": "Ajouté !"
-    },
-
-    "quantity": {
-      "minimum_of": "Minimum de {{ min }}",
-      "maximum_of": "Maximum de {{ max }}",
-      "increment_of": "Incrément de {{ step }}"
     }
   },
 
@@ -503,14 +486,6 @@
       "shop_link": "Découvrir nos produits",
       "print": "Imprimer",
       "add_to_apple_wallet": "Ajouter à Apple Wallet"
-    },
-
-    "recipient": {
-      "checkbox": "Je veux envoyer ce produit comme cadeau",
-      "email_label": "E‑mail du destinataire",
-      "name_label": "Nom du destinataire (facultatif)",
-      "send_on_label": "Envoyer le (facultatif)",
-      "message_label": "Message (facultatif)"
     }
   },
 

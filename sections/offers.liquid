@@ -7,7 +7,13 @@
             <div class="offer-item {% if section.settings.items_per_row < 4 %}offer-item--inline{% endif %}">
               {%- if block.settings.image -%}
                 <div class="offer-item__image-wrapper">
-                  {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: 'lazy', sizes: '250px', widths: '250,500,750' -}}
+                  <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: block.settings.image.aspect_ratio }}%">
+                    <img class="lazyload image--fade-in" data-src="{{ block.settings.image | img_url: '250x' }}" alt="{{ block.settings.image.alt | escape }}">
+
+                    <noscript>
+                      <img src="{{ block.settings.image | img_url: '250x' }}" alt="{{ block.settings.image.alt | escape }}">
+                    </noscript>
+                  </div>
                 </div>
               {%- endif -%}
 
@@ -88,7 +94,7 @@
   ],
   "presets": [
     {
-      "category": "Content",
+      "category": "Text",
       "name": "Offers",
       "settings": {},
       "blocks": [

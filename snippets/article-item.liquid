@@ -1,8 +1,16 @@
 <div class="article-item {% if featured %}article-item--featured{% endif %}">
   {%- if article.image -%}
     <a href="{{ article.url }}" class="article-item__image-container">
-      {%- capture sizes_attribute -%}(max-width: 699px) 100vw, {% if featured %}980px{% else %}475px{% endif %}{%- endcapture -%}
-      {{- article.image | image_url: width: article.image.width | image_tag: loading: 'lazy', sizes: sizes_attribute, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000', class: 'article-item__image' -}}
+      {%- capture supported_sizes -%}{%- render 'image-size', sizes: '200,300,400,500,600,700,800,900,1000,1200,1400', image: article.image -%}{%- endcapture -%}
+      {%- assign image_url = article.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+
+      <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: article.image.aspect_ratio }}%">
+        <img class="article-item__image lazyload image--fade-in" data-src="{{ image_url }}" data-widths="[{{ supported_sizes }}]" data-sizes="auto" alt="{{ article.image.alt | escape }}">
+
+        <noscript>
+          <img class="article-item__image" src="{{ article.image | img_url: '600x' }}" alt="{{ article.image.alt | escape }}">
+        </noscript>
+      </div>
     </a>
   {%- endif -%}
 

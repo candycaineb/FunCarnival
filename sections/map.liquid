@@ -10,7 +10,7 @@
 }
 {% endcapture %}
 
-<section class="section" data-section-id="{{ section.id }}" data-section-type="map" data-section-settings="{{ section_settings | escape_once }}">
+<section class="section" data-section-id="{{ section.id }}" data-section-type="map" data-section-settings='{{ section_settings | escape }}'>
   <div class="container">
     {%- if section.settings.title != blank -%}
       <header class="section__header">
@@ -56,7 +56,7 @@
                   </a>
                 {%- endif -%}
 
-                <div class="map__map-container map__map-container--mobile hidden-tablet-and-up" {% if section.settings.image %}style="background-image: url({{ section.settings.image | image_url: width: 600 }})"{% endif %}>
+                <div class="map__map-container map__map-container--mobile hidden-tablet-and-up lazyload" {% if section.settings.image %}data-bg="{{ section.settings.image | img_url: '600x' }}"{% endif %}>
                   {%- if section.settings.image == blank and section.settings.api_key == blank -%}
                     {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
                   {%- endif -%}
@@ -71,7 +71,7 @@
         {%- endfor -%}
       </div>
 
-      <div class="map__map-container map__map-container--desktop hidden-phone" {% if section.settings.image %}style="background-image: url({{ section.settings.image | image_url: width: 1200 }})"{% endif %}>
+      <div class="map__map-container map__map-container--desktop hidden-phone lazyload" {% if section.settings.image %}data-bg="{{ section.settings.image | img_url: '1200x' }}"{% endif %}>
         {%- if section.settings.image == blank and section.settings.api_key == blank -%}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg placeholder-svg--inverted' }}
         {%- endif -%}
@@ -760,7 +760,7 @@
   ],
   "presets": [
     {
-      "category": "Content",
+      "category": "Store information",
       "name": "Map",
       "settings": {},
       "blocks": [

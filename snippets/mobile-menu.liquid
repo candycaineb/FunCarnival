@@ -127,7 +127,9 @@
                   <div class="mobile-menu__promo-item">
                     <a href="{{ mega_menu_block.settings.image_1_link | default: '#' }}" class="mobile-menu__promo">
                       <div class="mobile-menu__image-wrapper">
-                        {{- mega_menu_block.settings.image_1 | image_url: width: mega_menu_block.settings.image_1.width | image_tag: loading: 'lazy', sizes: '300px', widths: '300,600,900' -}}
+                        <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: mega_menu_block.settings.image_1.aspect_ratio }}%">
+                          <img class="lazyload image--fade-in" data-src="{{ mega_menu_block.settings.image_1 | img_url: '550x' }}" alt="{{ mega_menu_block.settings.image_1.alt | escape }}">
+                        </div>
                       </div>
 
                       <span class="mobile-menu__image-heading heading">{{ mega_menu_block.settings.image_1_heading | escape }}</span>
@@ -142,7 +144,9 @@
                   <div class="mobile-menu__promo-item">
                     <a href="{{ mega_menu_block.settings.image_2_link | default: '#' }}" class="mobile-menu__promo">
                       <div class="mobile-menu__image-wrapper">
-                        {{- mega_menu_block.settings.image_2 | image_url: width: mega_menu_block.settings.image_2.width | image_tag: loading: 'lazy', sizes: '300px', widths: '300,600,900' -}}
+                        <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: mega_menu_block.settings.image_2.aspect_ratio }}%">
+                          <img class="lazyload image--fade-in" data-src="{{ mega_menu_block.settings.image_2 | img_url: '550x' }}" alt="{{ mega_menu_block.settings.image_2.alt | escape }}">
+                        </div>
                       </div>
 
                       <span class="mobile-menu__image-heading heading">{{ mega_menu_block.settings.image_2_heading | escape }}</span>

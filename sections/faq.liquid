@@ -97,6 +97,7 @@
 {% schema %}
 {
   "name": "FAQ",
+  "templates": ["page", "product"],
   "settings": [
     {
       "type": "checkbox",
@@ -109,20 +110,17 @@
       "type": "text",
       "id": "contact_info_heading",
       "label": "Heading",
-      "default": "Any question?",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "Any question?"
     },
     {
       "type": "richtext",
       "id": "contact_info_text",
       "label": "Text",
-      "default": "<p>If we still haven't answered your question, you can contact us below and we will get back to you as soon as possible.</p>",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "<p>If we still haven't answered your question, you can contact us below and we will get back to you as soon as possible.</p>"
     },
     {
       "type": "header",
-      "content": "Block 1",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "content": "Block 1"
     },
     {
       "type": "select",
@@ -260,27 +258,23 @@
           "group": "Security"
         }
       ],
-      "default": "bi-phone",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "bi-phone"
     },
     {
       "type": "text",
       "id": "contact_1_heading",
       "label": "Heading",
-      "default": "Customer support",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "Customer support"
     },
     {
       "type": "richtext",
       "id": "contact_1_text",
       "label": "Text",
-      "default": "<p>Enter your text here</p>",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "<p>Enter your text here</p>"
     },
     {
       "type": "header",
-      "content": "Block 2",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "content": "Block 2"
     },
     {
       "type": "select",
@@ -418,22 +412,19 @@
           "group": "Security"
         }
       ],
-      "default": "bi-email",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "bi-email"
     },
     {
       "type": "text",
       "id": "contact_2_heading",
       "label": "Heading",
-      "default": "Send a message",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "Send a message"
     },
     {
       "type": "richtext",
       "id": "contact_2_text",
       "label": "Text",
-      "default": "<p>Enter your text here</p>",
-      "visible_if": "{{ section.settings.show_contact_info }}"
+      "default": "<p>Enter your text here</p>"
     }
   ],
   "blocks": [
@@ -468,7 +459,7 @@
   ],
   "presets": [
     {
-      "category": "Trust & social proof",
+      "category": "Text",
       "name": "Frequently Asked Questions",
       "settings": {},
       "blocks": [
