@@ -1,1 +1,80 @@
-{"sections":{"main":{"type":"main-product","blocks":{"product_meta":{"type":"product_meta","settings":{"show_vendor":false,"show_sku":false,"show_reviews_badge":false,"show_share_buttons":true}},"variant_selector":{"type":"variant_selector","settings":{"selector_mode":"block","color_mode":"color","show_quantity_selector":false,"show_taxes_included":false,"show_inventory_quantity":false,"low_inventory_threshold":10}},"description":{"type":"description","settings":{"display_mode":"show_all"}},"7cc513c0-f4b0-43ca-a974-7dd938a4c987":{"type":"text","settings":{"content":""}}},"block_order":["product_meta","variant_selector","description","7cc513c0-f4b0-43ca-a974-7dd938a4c987"],"settings":{"image_size":"small","enable_video_looping":false,"enable_image_zoom":true,"zoom_effect":"outside","carousel_effect":"fade"}},"008fe7e0-81ab-453e-ac17-896194ef9962":{"type":"featured-collection","settings":{"collection":"appointments","title":"All Appointments","products_count":6,"layout":"vertical","stack_products":true,"show_quick_buy":false,"link_title":"","link_url":""}}},"order":["main","008fe7e0-81ab-453e-ac17-896194ef9962"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "product_meta": {
+          "type": "product_meta",
+          "settings": {
+            "show_vendor": false,
+            "show_sku": false,
+            "show_reviews_badge": false,
+            "show_share_buttons": true
+          }
+        },
+        "variant_selector": {
+          "type": "variant_selector",
+          "settings": {
+            "selector_mode": "block",
+            "color_mode": "color",
+            "show_quantity_selector": false,
+            "show_taxes_included": false,
+            "show_inventory_quantity": false,
+            "low_inventory_threshold": 10
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "display_mode": "show_all"
+          }
+        },
+        "7cc513c0-f4b0-43ca-a974-7dd938a4c987": {
+          "type": "text",
+          "settings": {
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_meta",
+        "variant_selector",
+        "description",
+        "7cc513c0-f4b0-43ca-a974-7dd938a4c987"
+      ],
+      "settings": {
+        "image_size": "small",
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "zoom_effect": "outside",
+        "carousel_effect": "fade"
+      }
+    },
+    "008fe7e0-81ab-453e-ac17-896194ef9962": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "appointments",
+        "title": "All Appointments",
+        "products_count": 6,
+        "layout": "vertical",
+        "stack_products": true,
+        "show_quick_buy": false,
+        "link_title": "",
+        "link_url": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "008fe7e0-81ab-453e-ac17-896194ef9962"
+  ]
+}

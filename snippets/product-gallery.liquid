@@ -56,11 +56,15 @@
                 {%- case media.media_type -%}
                   {%- when 'image' -%}
                     <div class="product-gallery__size-limiter" style="max-width: {{ media.width }}px">
-                      {%- assign data_zoom_url = media | image_url: width: 1800 -%}
-                      {%- assign data_zoom_width = 1800 | at_most: media.width -%}
+                      {%- capture supported_sizes -%}{%- render 'image-size', sizes: '400,500,600,700,800,900,1000,1100,1200', image: media -%}{%- endcapture -%}
+                      {%- assign image_url = media | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
 
                       <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: media.aspect_ratio }}%">
-                        {{- media | image_url: width: media.width | image_tag: loading: 'lazy', widths: '400,500,600,700,800,900,1000,1100,1200', class: 'product-gallery__image', data-zoom: data_zoom_url, data-zoom-width: data_zoom_width -}}
+                        <img class="product-gallery__image lazyload image--fade-in" data-src="{{ image_url }}" data-widths="[{{ supported_sizes }}]" data-sizes="auto" data-zoom="{{ media | img_url: '1600x' }}" data-zoom-width="{{ media.width | at_most: 1600 }}" alt="{{ media_alt | escape }}">
+
+                        <noscript>
+                          <img src="{{ media | img_url: '800x' }}" alt="{{ media_alt | escape }}">
+                        </noscript>
                       </div>
                     </div>
 
@@ -166,7 +170,9 @@
                         <span class="product-gallery__thumbnail-badge">{% render 'icon', icon: 'media-video-badge' %}</span>
                     {%- endcase -%}
 
-                    {{- media | image_url: width: media.width | image_tag: loading: 'lazy', sizes: '130px', widths: '130,260,390' -}}
+                    <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: media.preview_image.aspect_ratio }}%">
+                      <img class="image--fade-in lazyload" data-src="{{ media | img_url: '130x' }}" alt="{{ media_alt | escape }}">
+                    </div>
                   </a>
                 {%- endfor -%}
               </div>

@@ -48,10 +48,6 @@
       "email_share": "E-posta ile paylaş"
     },
 
-    "form": {
-      "max_characters": "Maksimum {{ max_chars }} karakter"
-    },
-
     "popup": {
       "success": "Bültenimize kayıt oldunuz!",
       "email_placeholder": "E-posta adresiniz",
@@ -90,9 +86,7 @@
       "products": "Ürünler",
       "blog_posts": "Blog gönderileri",
       "pages": "Sayfalar",
-      "blog_posts_and_pages": "Sayfalar ve Blog Gönderileri",
-      "suggestions": "Öneriler",
-      "collections": "Koleksiyonlar"
+      "blog_posts_and_pages": "Sayfalar ve Blog Gönderileri"
     }
   },
 
@@ -439,12 +433,6 @@
       }
     },
 
-    "volume_pricing": {
-      "title": "Toplu Alım Bazlı Fiyatlandırma",
-      "minimum": "{{ quantity }}+",
-      "price_at_each": "{{ price }}/adet"
-    },
-
     "labels": {
       "sold_out": "Tükendi"
     },
@@ -472,12 +460,6 @@
       "contact_us": "Bizimle iletişime geçin",
       "added": "Ürün sepetinize eklendi",
       "added_short": "Eklendi!"
-    },
-
-    "quantity": {
-      "minimum_of": "{{ min }} en az",
-      "maximum_of": "{{ max }} en fazla",
-      "increment_of": "{{ step }} artış"
     }
   },
 
@@ -503,14 +485,6 @@
       "shop_link": "Alışverişe başla",
       "print": "Yazdır",
       "add_to_apple_wallet": "Apple Wallet'a ekle"
-    },
-
-    "recipient": {
-      "checkbox": "Bunu hediye olarak göndermek istiyorum",
-      "email_label": "Alıcı e-postası",
-      "name_label": "Alıcı adı (isteğe bağlı)",
-      "send_on_label": "Gönder (isteğe bağlı)",
-      "message_label": "Mesaj (isteğe bağlı)"
     }
   },
 

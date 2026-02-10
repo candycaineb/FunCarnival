@@ -106,7 +106,7 @@
             {%- if section.settings.store_image -%}
               <div class="contact__store-image">
                 <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: section.settings.store_image.aspect_ratio }}%">
-                  <img loading="lazy" width="{{ section.settings.store_image.width }}" height="{{ section.settings.store_image.height }}" src="{{ section.settings.store_image | img_url: '700x' }}" alt="{{ section.settings.store_image.alt | escape }}">
+                  <img width="{{ section.settings.store_image.width }}" height="{{ section.settings.store_image.height }}" src="{{ section.settings.store_image | img_url: '700x' }}" alt="{{ section.settings.store_image.alt | escape }}">
                 </div>
               </div>
             {%- endif -%}
@@ -155,21 +155,18 @@
       "type": "text",
       "id": "store_heading",
       "label": "Heading",
-      "default": "Find us",
-      "visible_if": "{{ section.settings.show_store_info }}"
+      "default": "Find us"
     },
     {
       "type": "image_picker",
       "id": "store_image",
       "label": "Store image",
-      "info": "700 x 500px .jpg recommended",
-      "visible_if": "{{ section.settings.show_store_info }}"
+      "info": "700 x 500px .jpg recommended"
     },
     {
       "type": "richtext",
       "id": "store_info",
-      "label": "Text",
-      "visible_if": "{{ section.settings.show_store_info }}"
+      "label": "Text"
     }
   ],
   "blocks": [
@@ -219,7 +216,6 @@
   ],
   "presets": [
     {
-      "category": "Call to action",
       "name": "Contact form",
       "settings": {}
     }

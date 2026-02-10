@@ -284,7 +284,7 @@
 
           <div class="form__input-wrapper form__input-wrapper--labelled">
             <div class="checkbox-wrapper">
-              <input type="checkbox" class="checkbox" name="address[default]" id="address-new[default]" value="0">
+              <input title="Checkbox" type="checkbox" class="checkbox" name="address[default]" id="address-new[default]" value="0">
               {% render 'icon', icon: 'check' %}
             </div>
 
@@ -434,7 +434,7 @@
 
           <div class="form__input-wrapper form__input-wrapper--labelled">
             <div class="checkbox-wrapper">
-              <input type="checkbox" class="checkbox" id="address-{{ customer.default_address.id }}[default]" name="address[default]" value="1" checked>
+              <input title="Checkbox" type="checkbox" class="checkbox" id="address-{{ customer.default_address.id }}[default]" name="address[default]" value="1" checked>
               {% render 'icon', icon: 'check' %}
             </div>
 
@@ -590,7 +590,7 @@
 
               <div class="form__input-wrapper form__input-wrapper--labelled">
                 <div class="checkbox-wrapper">
-                  <input type="checkbox" class="checkbox" id="address-{{ address.id }}[default]" name="address[default]" {% if address.id == customer.default_address.id %}value="1" checked{% endif %}>
+                  <input title="Checkbox" type="checkbox" class="checkbox" id="address-{{ address.id }}[default]" name="address[default]" {% if address.id == customer.default_address.id %}value="1" checked{% endif %}>
                   {% render 'icon', icon: 'check' %}
                 </div>
 

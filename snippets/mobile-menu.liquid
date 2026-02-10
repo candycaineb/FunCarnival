@@ -96,7 +96,8 @@
                           <ul class="mobile-menu__nav" data-type="menu" role="list">
                             {%- for sub_sub_link in sub_link.links -%}
                               <li class="mobile-menu__nav-item">
-                                <a href="{{ sub_sub_link.url }}" class="mobile-menu__nav-link" data-type="menuitem">{{ sub_sub_link.title }}</a>
+                                <a href="{{ sub_sub_link.url }}" class="mobile-menu__nav-link" data-type="menuitem">
+                              {% if sub_sub_link.title == "Bingo" %}{{ sub_sub_link.title }}<span class="visually-hidden">&nbsp;{{ sub_link.title }}</span>{% else %}{{ sub_sub_link.title }}{% endif %}</a>
                               </li>
                             {%- endfor -%}
                           </ul>
@@ -127,7 +128,9 @@
                   <div class="mobile-menu__promo-item">
                     <a href="{{ mega_menu_block.settings.image_1_link | default: '#' }}" class="mobile-menu__promo">
                       <div class="mobile-menu__image-wrapper">
-                        {{- mega_menu_block.settings.image_1 | image_url: width: mega_menu_block.settings.image_1.width | image_tag: loading: 'lazy', sizes: '300px', widths: '300,600,900' -}}
+                        <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: mega_menu_block.settings.image_1.aspect_ratio }}%">
+                          <img class="lazyload image--fade-in" data-src="{{ mega_menu_block.settings.image_1 | img_url: '550x' }}" alt="{{ mega_menu_block.settings.image_1.alt | escape }}">
+                        </div>
                       </div>
 
                       <span class="mobile-menu__image-heading heading">{{ mega_menu_block.settings.image_1_heading | escape }}</span>
@@ -142,7 +145,9 @@
                   <div class="mobile-menu__promo-item">
                     <a href="{{ mega_menu_block.settings.image_2_link | default: '#' }}" class="mobile-menu__promo">
                       <div class="mobile-menu__image-wrapper">
-                        {{- mega_menu_block.settings.image_2 | image_url: width: mega_menu_block.settings.image_2.width | image_tag: loading: 'lazy', sizes: '300px', widths: '300,600,900' -}}
+                        <div class="aspect-ratio" style="padding-bottom: {{ 100.0 | divided_by: mega_menu_block.settings.image_2.aspect_ratio }}%">
+                          <img class="lazyload image--fade-in" data-src="{{ mega_menu_block.settings.image_2 | img_url: '550x' }}" alt="{{ mega_menu_block.settings.image_2.alt | escape }}">
+                        </div>
                       </div>
 
                       <span class="mobile-menu__image-heading heading">{{ mega_menu_block.settings.image_2_heading | escape }}</span>
@@ -168,7 +173,8 @@
             {%- else -%}
               <ul class="mobile-menu__nav" data-type="menu" role="list">
                 <li class="mobile-menu__nav-item">
-                  <a href="{{ link.url }}" class="mobile-menu__nav-link text--strong">{{ link.title }}</a>
+                  <a href="{{ link.url }}" class="mobile-menu__nav-link text--strong">
+              {% if link.title == "More" %}{{ link.title }}<span class="visually-hidden">&nbsp;Products</span>{% else %}{{ link.title }}{% endif %}</a>
                 </li>
 
                 {%- for sub_link in link.links -%}
@@ -180,7 +186,9 @@
                         {{- sub_link.title -}} {%- render 'icon', icon: 'arrow-right' -%}
                       </button>
                     {%- else -%}
-                      <a href="{{ sub_link.url }}" class="mobile-menu__nav-link" data-type="menuitem">{{ sub_link.title }}</a>
+                      <a href="{{ sub_link.url }}" class="mobile-menu__nav-link" data-type="menuitem">
+                      {% if sub_link.title == "Bingo" %}{{ sub_link.title }}<span class="visually-hidden">{{ link.title }}</span>{% else %}{{ sub_link.title }}{% endif %}
+                      </a>
                     {%- endif -%}
                   </li>
                 {%- endfor -%}

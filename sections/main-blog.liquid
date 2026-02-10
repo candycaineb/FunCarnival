@@ -31,10 +31,10 @@
                 {% render 'icon', icon: 'nav-triangle-borderless' %}
 
                 <div class="value-picker__inner">
-                  <header class="value-picker__header">
+                  <div class="value-picker__header">
                     <span class="value-picker__title text--strong">{{ 'blog.general.categories' | t }}</span>
                     <button class="value-picker__close" data-action="close-value-picker" aria-controls="blog-tag-selector" aria-label="{{ 'general.accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
-                  </header>
+                  </div>
 
                   <div class="value-picker__choice-list">
                     <a href="/blogs/{{ blog.handle }}" class="value-picker__choice-item {% if current_tags == blank %}is-selected{% endif %}">{{ 'blog.general.all_tag' | t }} {% render 'icon', icon: 'check-2' %}</a>
@@ -79,7 +79,7 @@
                   </div>
                 {%- endif -%}
 
-                <div class="block-list__item 1/1 1/2--tablet 1/2--lap-and-up {% if section.settings.highlight_first_article and current_tags == blank and forloop.first %}hidden-desk{% endif %}">
+                <div class="block-list__item 1/1 1/2--tablet 1/2--desk {% if section.settings.highlight_first_article and current_tags == blank and forloop.first %}hidden-desk{% endif %}">
                   {%- render 'article-item', article: article, featured: false -%}
                 </div>
               {%- endfor -%}
@@ -159,7 +159,7 @@
                           {%- if article.image -%}
                             <a href="{{ article.url }}" class="blog-sidebar__post-image-wrapper">
                               <div class="blog-sidebar__post-image-overflow">
-                                <img loading="lazy" src="{{ article.image | img_url: '100x80', crop: 'center', scale: 2 }}" alt="{{ article.image.alt | escape }}" class="blog-sidebar__post-image">
+                                <img src="{{ article.image | img_url: '100x80', crop: 'center', scale: 2 }}" alt="{{ article.image.alt | escape }}" class="blog-sidebar__post-image">
                               </div>
                             </a>
                           {%- endif -%}

@@ -48,10 +48,6 @@
       "email_share": "Del via e-post"
     },
 
-    "form": {
-      "max_characters": "Maks. {{ max_chars }} tegn"
-    },
-
     "popup": {
       "success": "Du har blitt registrert på vårt nyhetsbrev!",
       "email_placeholder": "Din e-post ",
@@ -90,9 +86,7 @@
       "products": "Produkter",
       "blog_posts": "Blogg innlegg",
       "pages": "Sider ",
-      "blog_posts_and_pages": "Sider & Blogg innlegg",
-      "suggestions": "Forslag",
-      "collections": "Samlinger"
+      "blog_posts_and_pages": "Sider & Blogg innlegg"
     }
   },
 
@@ -439,12 +433,6 @@
       }
     },
 
-    "volume_pricing": {
-      "title": "Volumprissetting",
-      "minimum": "{{ quantity }}+",
-      "price_at_each": "til {{ price }}/pr. stk"
-    },
-
     "labels": {
       "sold_out": "Utsolgt"
     },
@@ -472,12 +460,6 @@
       "contact_us": "Kontakt oss",
       "added": "Produktet har blitt lagt I din handlekurv",
       "added_short": "Lagt til!"
-    },
-
-    "quantity": {
-      "minimum_of": "Minimum på {{ min }}",
-      "maximum_of": "Maksimum på {{ max }}",
-      "increment_of": "Økning på {{ step }}"
     }
   },
 
@@ -503,14 +485,6 @@
       "shop_link": "Begynn å handle",
       "print": "Print ut",
       "add_to_apple_wallet": "Legg til i Apple Wallet"
-    },
-
-    "recipient": {
-      "checkbox": "Jeg vil sende dette som en gave",
-      "email_label": "Mottakerens e-post",
-      "name_label": "Mottakerens navn (valgfritt)",
-      "send_on_label": "Send (valgfritt)",
-      "message_label": "Melding (valgfritt)"
     }
   },
 

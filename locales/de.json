@@ -52,10 +52,6 @@
       "success": "Du hast Dich für unseren Newsletter eingetragen!",
       "email_placeholder": "Deine Email",
       "subscribe": "Abschicken"
-    },
-
-    "form": {
-      "max_characters": "Maximal {{ max_chars }} Zeichen"
     }
   },
 
@@ -90,9 +86,7 @@
       "products": "Produkte",
       "blog_posts": "Blog Artikel",
       "pages": "Seiten",
-      "blog_posts_and_pages": "Seiten & Blog Artikel",
-      "suggestions": "Anregungen",
-      "collections": "Kategorien"
+      "blog_posts_and_pages": "Seiten & Blog Artikel"
     }
   },
 
@@ -439,12 +433,6 @@
       }
     },
 
-    "volume_pricing": {
-      "title": "Volumenabhängige Preisgestaltung",
-      "minimum": "{{ quantity }}+",
-      "price_at_each": "bei {{ price }}/Stück"
-    },
-
     "labels": {
       "sold_out": "Ausverkauft"
     },
@@ -472,12 +460,6 @@
       "contact_us": "Kontaktiere uns",
       "added": "Produkt wurde in Deinen Warenkorb gelegt",
       "added_short": "Hinzugefügt!"
-    },
-
-    "quantity": {
-      "minimum_of": "Minimum von {{ min }}",
-      "maximum_of": "Maximum von {{ max }}",
-      "increment_of": "Schritt von {{ step }}"
     }
   },
 
@@ -503,13 +485,6 @@
       "shop_link": "Fange an Einzukaufen",
       "print": "Drucken",
       "add_to_apple_wallet": "Zu Apple Wallet hinzufügen"
-    },
-    "recipient": {
-      "checkbox": "Ich möchte dies als Geschenk senden",
-      "email_label": "Empfänger E-Mail",
-      "name_label": "Name des Empfängers (optional)",
-      "send_on_label": "Senden am (optional)",
-      "message_label": "Nachricht (optional)"
     }
   },
 
